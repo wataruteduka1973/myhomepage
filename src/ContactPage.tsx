@@ -20,7 +20,7 @@ function ContactForm({ category }: { category: string }) {
   const [message, setMessage] = useState(initial)
   const [status, setStatus] = useState('')
   const [mailReady, setMailReady] = useState(false)
-  const body = 'お名前: ' + name.trim() + '\nメールアドレス: ' + email.trim() + '\n\n' + message.trim() + '\n\nこのまま送信'
+  const body = 'お名前: ' + name.trim() + '\nメールアドレス: ' + email.trim() + '\n\n' + message.trim()
   function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
     if (!name.trim() || !subject.trim() || !message.trim() || message.trim() === initial.trim()) {
@@ -35,7 +35,7 @@ function ContactForm({ category }: { category: string }) {
     try {
       await navigator.clipboard.writeText('宛先: agtmpwd992@gmail.com\n件名: ' + subject.trim() + '\n\n' + body)
       setStatus('コピーしました。ご利用のメールサービスに貼り付けて送信してください。')
-    } catch { setStatus('コピーできませんでした。入力欄から内容をコピーし、agtmpwd992@gmail.comへ送信してください。') }
+    } catch { setStatus('コピーできませんでした。「メールを作成する」から、もう一度お試しください。') }
   }
   return <form className="contact-form" onSubmit={submit}>
     <nav className="contact-chooser" aria-label="相談内容を選ぶ"><p>ご相談内容に近いものを選ぶと、記入用のテンプレートが入ります。</p><div>{Object.entries(templates).map(([id, t]) => <Link key={id} to={'/contact?service=' + id} aria-current={id === category ? 'true' : undefined}>{t.title}</Link>)}<Link to="/contact" aria-current={template ? undefined : 'true'}>その他・まだ決まっていない</Link></div></nav>
@@ -46,7 +46,7 @@ function ContactForm({ category }: { category: string }) {
     <label htmlFor="contact-message">お問い合わせ内容 <span>必須</span><textarea id="contact-message" name="message" rows={16} required maxLength={5000} aria-describedby="message-help" value={message} onChange={event => setMessage(event.target.value)} /></label>
     <p id="message-help">まだ決まっていない項目は「未定」で大丈夫です。パスワードなどの機密情報は記入しないでください。</p>
     <p>メールアプリで内容を確認して送信してください。メールアプリが開かない場合や長文が反映されない場合は、内容をコピーしてご利用のメールサービスから送信できます。</p>
-    <p role="status">{status}</p><button type="submit" className="button">メールを作成する →</button>{mailReady && <button type="button" onClick={copyMessage}>メールの内容をコピーする</button>}
+    <p role="status">{status}</p><button type="submit" className="button">メールを作成する →</button><p className="submit-note">押すとメールの下書きが開きます。まだ送信されません。</p>{mailReady && <button type="button" onClick={copyMessage}>メールの内容をコピーする</button>}
   </form>
 }
 export default function ContactPage() {

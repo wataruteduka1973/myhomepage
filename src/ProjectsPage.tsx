@@ -79,6 +79,7 @@ const faqs = [
   ['予算や時期が決まっていなくても相談できますか。', 'はい。まずは困りごとの整理からお手伝いします。内容を伺ったうえで、進め方と目安をご提案します。'],
   ['紙やExcelで管理している状態でも相談できますか。', 'はい。今の管理方法を拝見し、どこから仕組みにするとよいかを一緒に考えます。'],
   ['AIを使って開発するのは、品質面で不安がありませんか。', 'AIには作業を進めてもらいますが、目的の確認、動作の確認、影響の確認は私が行います。確認する仕組みも、自動化して整えています。'],
+  ['相談や見積もりに、費用はかかりますか。', '初回のご相談から、ご提案・お見積りまでは無料です。既存システムの詳しい調査や試作、要件定義書の作成が必要な場合は有料となり、始める前に金額をご提示します。'],
   ['見積もりは、どのように出しますか。', 'ご相談内容を伺い、対応する範囲と期間をそろえたうえでご提示します。調査が必要な案件は、調査と本体の作業を分けてご提案する場合があります。'],
   ['どんな案件でも受けてもらえますか。', '個人で対応するため、大人数のチームが前提の大規模な案件などは、お受けできない場合があります。その場合も、適した進め方をお伝えします。'],
 ]
@@ -105,7 +106,7 @@ export default function ProjectsPage() {
   return <div className="projects-page">
     <a className="skip-link" href="#projects-main">本文へ移動</a><SiteHeader />
     <main id="projects-main">
-      <section className="hero projects-hero"><HeroArt /><div className="hero-content"><p className="eyebrow">SERVICE / ご依頼できること</p><h1>仕事の「こうなったらいい」を、<br />かたちに。</h1><p className="projects-lead">新しい仕組みづくりから、今あるアプリの改善、日々の業務の自動化、AIの活用まで。<br />使う人の困りごとに向き合い、仕事が進めやすくなる仕組みをつくっています。</p><div className="hero-actions"><a className="button" href="/contact">相談してみる <span aria-hidden="true">↗</span></a><a className="sub-link" href="#flow">ご依頼の流れ <span aria-hidden="true">↓</span></a></div></div></section>
+      <section className="hero projects-hero"><HeroArt /><div className="hero-content"><p className="eyebrow">SERVICE / ご依頼できること</p><h1>仕事の「こうなったらいい」を、<br />かたちに。</h1><p className="projects-lead">新しい仕組みづくりから、今あるアプリの改善、日々の業務の自動化、AIの活用まで。<br />使う人の困りごとに向き合い、仕事が進めやすくなる仕組みをつくっています。</p><div className="hero-actions"><a className="button" href="/contact">困りごとを相談する <span aria-hidden="true">↗</span></a><a className="sub-link" href="#flow">ご依頼の流れ <span aria-hidden="true">↓</span></a></div></div></section>
 
       <section className="section services-section"><p className="eyebrow">HOW I CAN HELP</p><h2>ご相談いただけること</h2>
         <p className="services-intro">「うちの場合は頼めるのだろうか」と迷ったら、下の依頼例に近いものがないかご覧ください。当てはまらなくても、まずはお聞かせください。</p>
@@ -135,7 +136,7 @@ export default function ProjectsPage() {
       <section className="section"><p className="eyebrow">EXPERIENCE</p><h2>私の経歴</h2><p className="experience-intro">「毎回手間がかかる」「今の仕組みを使いやすくしたい」。そんな困りごとに、開発と改善の両面から向き合ってきました。ご相談の段階から仕事の流れを整理し、必要な仕組みを一緒に考えます。</p><div className="experience-grid">{experiences.map(([title, text]) => <article key={title}><h3>{title}</h3><p>{text}</p></article>)}</div>
         <p className="experience-more"><Link to="/works/systema">開発中の自社ツール「システマ」の機能を見る →</Link></p></section>
 
-      <section className="section connections" id="about-contact" aria-label="発信とお問い合わせ"><SocialCard /><div className="connection contact-card"><span className="eyebrow">CONTACT</span><h2>ご相談は、ここから。</h2><p>開発のご相談や、お仕事・採用に関するご連絡をお待ちしています。</p><a className="connection-action" href="/contact">お問い合わせ ↗</a><a className="email" href="/contact">agtmpwd992@gmail.com</a></div></section>
+      <section className="section connections" id="about-contact" aria-label="発信とお問い合わせ"><SocialCard /><div className="connection contact-card"><span className="eyebrow">CONTACT</span><h2>ご相談は、ここから。</h2><p>開発のご相談や、お仕事・採用に関するご連絡をお待ちしています。</p><a className="connection-action" href="/contact">困りごとを相談する ↗</a></div></section>
     </main><SiteFooter />
   </div>
 }

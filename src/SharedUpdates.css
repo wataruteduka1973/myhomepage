@@ -11,3 +11,6 @@
 .process-return{border:1px dashed #a9c0ef;border-radius:12px;padding:20px}
 @media(max-width:760px){.about-intro.hero{padding:42px 24px 60px}.about-intro .about-prose{padding:0;background:#ffffffbd}.about-intro .hero-art{opacity:.2}.process-steps li:not(:last-child):after{content:"↓";display:block;position:absolute;top:auto;bottom:-28px;right:50%;color:#1757e9}.site-footer{gap:24px}}
 @media(prefers-reduced-motion:reduce){.about-page *,.about-page *:before,.about-page *:after{animation:none!important;transition:none!important}}
+
+.site-header nav a{white-space:nowrap}
+@media(max-width:760px){.site-header nav{flex-wrap:wrap;justify-content:flex-start;gap:0 22px;font-size:13px}}

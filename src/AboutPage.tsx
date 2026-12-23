@@ -44,7 +44,7 @@ export default function AboutPage() {
         <p className="process-return">↻ 改善から次の試作へ。AIが作業を進め、人が判断するループで、品質と効率を両立します。</p>
         <p className="about-description">AIが提案した内容も、目的に合っているか、既存の機能に影響しないかを人が確認します。動作確認の自動化も組み合わせ、品質を継続して確かめられる開発を目指しています。</p>
       </div></section>
-      <section className="section connections" id="about-contact" aria-label="発信とお問い合わせ"><SocialCard /><div className="connection contact-card"><span className="eyebrow">CONTACT</span><h2>ご相談は、ここから。</h2><p>開発のご相談や、お仕事・採用に関するご連絡をお待ちしています。</p><a className="connection-action" href="/contact">お問い合わせ ↗</a><a className="email" href="/contact">agtmpwd992@gmail.com</a></div></section>
+      <section className="section connections" id="about-contact" aria-label="発信とお問い合わせ"><SocialCard /><div className="connection contact-card"><span className="eyebrow">CONTACT</span><h2>ご相談は、ここから。</h2><p>開発のご相談や、お仕事・採用に関するご連絡をお待ちしています。</p><a className="connection-action" href="/contact">お問い合わせ ↗</a></div></section>
     </main>
     <SiteFooter />
   </div>
