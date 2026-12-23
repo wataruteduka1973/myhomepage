@@ -68,7 +68,7 @@ function ContactForm({ category }: { category: string }) {
     <label htmlFor="contact-message">お問い合わせ内容 <span>必須</span><textarea id="contact-message" name="message" rows={16} required maxLength={5000} aria-describedby="message-help" value={message} onChange={event => setMessage(event.target.value)} /></label>
     <p id="message-help">まだ決まっていない項目は「未定」で大丈夫です。パスワードなどの機密情報は記入しないでください。</p>
     <p>パソコンでメールアプリをお使いでない場合は、「Gmailで作成する」か「内容をコピーする」をお選びください。</p>
-    <p role="status">{status}</p><div className="contact-actions"><button type="submit" className="button">メールを作成する →</button><button type="submit" value="gmail" className="contact-alternative">Gmailで作成する ↗</button><button type="submit" value="copy" className="contact-alternative">内容をコピーする</button></div><p className="submit-note">どのボタンを押しても、まだ送信されません。内容を確認してから、ご自身で送信してください。</p>
+    <p role="status">{status}</p><div className="contact-actions"><button type="submit" className="button">メールを作成する →</button><button type="submit" value="gmail" className="contact-alternative">Gmailで作成する ↗</button><button type="submit" value="copy" className="contact-alternative">内容をコピーする</button></div><p className="submit-note">どのボタンを押しても、まだ送信されません。内容を確認してから、ご自身で送信してください。</p><p className="reply-note">メールが届いてから、2営業日以内（土日祝を除く）に返信します。</p>
   </form>
 }
 export default function ContactPage() {

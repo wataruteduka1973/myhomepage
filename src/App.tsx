@@ -73,7 +73,7 @@ function Home() {
           <h1 className="home-headline"><span>探す・写す・確かめる。</span><span>その時間を、</span><span>仕組みで減らす。</span></h1>
           <p className="lead">業務アプリの開発から、日々の作業の自動化、AI活用まで。<br />会社の困りごとを伺い、使い続けられる仕組みにします。</p>
           <div className="hero-actions"><a className="button" href="/contact">無料で相談する <span aria-hidden="true">↗</span></a><Link className="sub-link" to="/about">プロフィールを見る <span aria-hidden="true">→</span></Link></div>
-          <p className="hero-note"><span>ご提案・お見積りまで無料。</span><span>初回はオンラインで、内容が決まっていなくても大丈夫です。</span></p>
+          <p className="hero-note"><span>ご提案・お見積りまで無料。</span><span>初回はオンラインで、内容が決まっていなくても大丈夫です。</span><span>2営業日以内に返信します。</span></p>
         </div>
         <HeroArt />
 
