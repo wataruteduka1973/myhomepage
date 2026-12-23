@@ -49,7 +49,8 @@
 .contact-guide h2{font-size:24px;line-height:1.6;margin-bottom:20px}
 .contact-guide p{color:var(--muted);font-size:14px}.contact-guide ol{padding-left:22px;margin:24px 0}
 .contact-guide li{padding:8px 0;font-size:14px}.contact-guide-note{border-top:1px solid var(--line);padding-top:20px}
-.contact-form>button:not(.button){justify-self:start;background:white;border:1px solid #b9c8de;color:var(--ink);border-radius:10px;padding:12px 18px;font:inherit;cursor:pointer}
+.contact-actions{display:flex;flex-wrap:wrap;align-items:center;gap:14px}
+.contact-alternative{background:white;border:1px solid #b9c8de;color:var(--ink);border-radius:10px;padding:12px 18px;font:inherit;cursor:pointer}
 .connection{border-radius:var(--radius)}
 .hero .orbit,.hero .hero-glow,.hero .light-dot{animation-duration:4s;animation-delay:0s;animation-iteration-count:infinite;animation-direction:alternate}
 @keyframes icon-arrive{0%{transform:scale(.85)}60%{transform:scale(1.1)}100%{transform:scale(1)}}

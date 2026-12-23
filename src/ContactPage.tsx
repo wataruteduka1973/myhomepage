@@ -11,6 +11,10 @@ const templates: Record<string, { title: string; prompts: string[] }> = {
   automation: { title: '日々の作業の自動化・データ整理', prompts: ['効率化したい作業', '現在の作業の流れ・使っているもの', '作業の頻度・おおよその所要時間', '減らしたい負担・実現したいこと'] },
   'ai-rag': { title: 'AI活用（社内資料の検索・質問応答など）', prompts: ['AIで実現したいこと・困っていること', '対象にしたい資料や情報（種類・量のおおよそ）', '使う方・使う場面', '回答が間違っていた場合の影響（確認の方法など）'] },
 }
+const RECIPIENT = 'agtmpwd992@gmail.com'
+// 長いURLはGmail側で開けないことがあるため、超えたらコピーを案内する
+const GMAIL_URL_LIMIT = 8000
+
 function ContactForm({ category }: { category: string }) {
   const template = Object.hasOwn(templates, category) ? templates[category] : undefined
   const [name, setName] = useState('')
@@ -19,7 +23,6 @@ function ContactForm({ category }: { category: string }) {
   const initial = template ? [...template.prompts, '希望時期・ご予算（未定でも構いません）', 'その他お伝えしたいこと'].map(prompt => '【' + prompt + '】\n\n').join('\n') : ''
   const [message, setMessage] = useState(initial)
   const [status, setStatus] = useState('')
-  const [mailReady, setMailReady] = useState(false)
   const body = 'お名前: ' + name.trim() + '\nメールアドレス: ' + email.trim() + '\n\n' + message.trim()
   function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
@@ -27,15 +30,34 @@ function ContactForm({ category }: { category: string }) {
       setStatus('お名前・件名・お問い合わせ内容をご記入ください。テンプレートにご相談を追記してください。')
       return
     }
-    setMailReady(true)
-    setStatus('メールアプリで内容を確認し、送信してください。サイトからはまだ送信されていません。')
-    window.location.href = 'mailto:agtmpwd992@gmail.com?subject=' + encodeURIComponent(subject.trim()) + '&body=' + encodeURIComponent(body)
+    const submitter = (event.nativeEvent as SubmitEvent).submitter as HTMLButtonElement | null
+    if (submitter?.value === 'gmail') openGmail()
+    else if (submitter?.value === 'copy') void copyMessage()
+    else openMailApp()
+  }
+  function openMailApp() {
+    setStatus('メールアプリで内容を確認し、送信してください。サイトからはまだ送信されていません。開かない場合は、Gmailか、内容のコピーをお使いください。')
+    window.location.href = 'mailto:' + RECIPIENT + '?subject=' + encodeURIComponent(subject.trim()) + '&body=' + encodeURIComponent(body)
+  }
+  function openGmail() {
+    const url = 'https://mail.google.com/mail/?' + new URLSearchParams({ view: 'cm', fs: '1', to: RECIPIENT, su: subject.trim(), body })
+    if (url.length > GMAIL_URL_LIMIT) {
+      setStatus('内容が長いため、Gmailに直接渡せません。「内容をコピーする」を押し、新しいメールに貼り付けてください。')
+      return
+    }
+    const opened = window.open(url, '_blank')
+    if (!opened) {
+      setStatus('Gmailを開けませんでした。ポップアップを許可するか、「内容をコピーする」をお使いください。')
+      return
+    }
+    opened.opener = null
+    setStatus('Gmailを新しいタブで開きました。内容を確認し、送信してください。サイトからはまだ送信されていません。')
   }
   async function copyMessage() {
     try {
-      await navigator.clipboard.writeText('宛先: agtmpwd992@gmail.com\n件名: ' + subject.trim() + '\n\n' + body)
-      setStatus('コピーしました。ご利用のメールサービスに貼り付けて送信してください。')
-    } catch { setStatus('コピーできませんでした。「メールを作成する」から、もう一度お試しください。') }
+      await navigator.clipboard.writeText('宛先: ' + RECIPIENT + '\n件名: ' + subject.trim() + '\n\n' + body)
+      setStatus('宛先・件名・内容をコピーしました。お使いのメールに貼り付けて送信してください。')
+    } catch { setStatus('コピーできませんでした。「メールを作成する」か「Gmailで作成する」をお試しください。') }
   }
   return <form className="contact-form" onSubmit={submit}>
     <nav className="contact-chooser" aria-label="相談内容を選ぶ"><p>ご相談内容に近いものを選ぶと、記入用のテンプレートが入ります。</p><div>{Object.entries(templates).map(([id, t]) => <Link key={id} to={'/contact?service=' + id} aria-current={id === category ? 'true' : undefined}>{t.title}</Link>)}<Link to="/contact" aria-current={template ? undefined : 'true'}>その他・まだ決まっていない</Link></div></nav>
@@ -45,8 +67,8 @@ function ContactForm({ category }: { category: string }) {
     <label htmlFor="contact-subject">件名 <span>必須</span><input id="contact-subject" name="subject" required maxLength={150} value={subject} onChange={event => setSubject(event.target.value)} /></label>
     <label htmlFor="contact-message">お問い合わせ内容 <span>必須</span><textarea id="contact-message" name="message" rows={16} required maxLength={5000} aria-describedby="message-help" value={message} onChange={event => setMessage(event.target.value)} /></label>
     <p id="message-help">まだ決まっていない項目は「未定」で大丈夫です。パスワードなどの機密情報は記入しないでください。</p>
-    <p>メールアプリで内容を確認して送信してください。メールアプリが開かない場合や長文が反映されない場合は、内容をコピーしてご利用のメールサービスから送信できます。</p>
-    <p role="status">{status}</p><button type="submit" className="button">メールを作成する →</button><p className="submit-note">押すとメールの下書きが開きます。まだ送信されません。</p>{mailReady && <button type="button" onClick={copyMessage}>メールの内容をコピーする</button>}
+    <p>パソコンでメールアプリをお使いでない場合は、「Gmailで作成する」か「内容をコピーする」をお選びください。</p>
+    <p role="status">{status}</p><div className="contact-actions"><button type="submit" className="button">メールを作成する →</button><button type="submit" value="gmail" className="contact-alternative">Gmailで作成する ↗</button><button type="submit" value="copy" className="contact-alternative">内容をコピーする</button></div><p className="submit-note">どのボタンを押しても、まだ送信されません。内容を確認してから、ご自身で送信してください。</p>
   </form>
 }
 export default function ContactPage() {
