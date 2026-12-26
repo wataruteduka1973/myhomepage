@@ -9,6 +9,8 @@ import './Enhancements.css'
 import AboutPage from './AboutPage'
 import ProjectsPage from './ProjectsPage'
 import SystemaPage from './SystemaPage'
+import MaskingToolPage from './MaskingToolPage'
+import WorksPage from './WorksPage'
 import './SharedUpdates.css'
 import './DesignPolish.css'
 import './ProjectsExtras.css'
@@ -104,5 +106,5 @@ function Home() {
 }
 
 export default function App() {
-  return <BrowserRouter><Routes><Route path="/" element={<Home />} /><Route path="/about" element={<AboutPage />} /><Route path="/projects" element={<ProjectsPage />} /><Route path="/works/systema" element={<SystemaPage />} /><Route path="/contact" element={<ContactPage />} /><Route path="*" element={<><SiteHeader /><main className="section"><h1>ページが見つかりません</h1><Link to="/">ホームへ戻る</Link></main><SiteFooter /></>} /></Routes></BrowserRouter>
+  return <BrowserRouter><Routes><Route path="/" element={<Home />} /><Route path="/about" element={<AboutPage />} /><Route path="/projects" element={<ProjectsPage />} /><Route path="/works" element={<WorksPage />} /><Route path="/works/masking-tool" element={<MaskingToolPage />} /><Route path="/works/systema" element={<SystemaPage />} /><Route path="/contact" element={<ContactPage />} /><Route path="*" element={<><SiteHeader /><main className="section"><h1>ページが見つかりません</h1><Link to="/">ホームへ戻る</Link></main><SiteFooter /></>} /></Routes></BrowserRouter>
 }
