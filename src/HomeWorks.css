@@ -1,0 +1,16 @@
+.home-works-card{display:grid;grid-template-columns:1.05fr 1fr;margin-top:34px;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;background:#fff}
+.home-works-image{display:block;background:#f4f6f9;border-right:1px solid var(--line)}
+.home-works-image img{display:block;width:100%;height:100%;object-fit:cover;object-position:left top}
+.home-works-text{align-self:center;padding:38px 36px}
+.home-works-text h3{font-family:"Yu Mincho","Hiragino Mincho ProN",serif;font-size:26px;font-weight:600;line-height:1.5;margin:14px 0 12px;word-break:keep-all;overflow-wrap:anywhere}
+.home-works-text p{color:#344968;line-height:2}
+.home-works-actions{display:flex;flex-wrap:wrap;align-items:center;gap:16px 26px;margin:26px 0 20px}
+.home-works-text small{display:block;font-size:13px;line-height:1.8;color:#5b6f8c}
+.home-works-more{margin-top:22px}
+@media(max-width:760px){
+  .home-works .mobile-break{display:inline}
+  .home-works-card{grid-template-columns:minmax(0,1fr);margin-top:26px}
+  .home-works-image{border-right:0;border-bottom:1px solid var(--line)}
+  .home-works-text{padding:26px 22px}
+  .home-works-text h3{font-size:23px}
+}

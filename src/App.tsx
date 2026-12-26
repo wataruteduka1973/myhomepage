@@ -16,7 +16,9 @@ import './DesignPolish.css'
 import './ProjectsExtras.css'
 import './HomeStory.css'
 import './HomeWorries.css'
+import './HomeWorks.css'
 
+const MASKING_TOOL_URL = 'https://masking-tool.pages.dev/'
 const activities = [
   ['01', '業務アプリの開発', '日々の仕事を支える機能を設計し、使えるかたちに。'],
   ['02', 'システムの改善・保守', '不具合の原因を調べ、周りへの影響も確かめて改善。'],
@@ -91,6 +93,19 @@ function Home() {
         <p className="eyebrow">PROFILE</p>
         <div className="profile-grid"><div className="portrait-frame"><img src="/wataru-profile.png" alt="手塚航のプロフィール写真" width="1152" height="1536" loading="lazy" decoding="async" /></div><div><h2>つくる力と、<br className="mobile-break" />確かめる力。</h2><p className="profile-name">手塚 航</p></div>
         <div className="profile-copy"><p>仕事を支えるアプリづくりから、不具合の改善、日々の作業の自動化まで。開発と品質確認の経験を生かし、使う人の困りごとを仕組みで解決します。</p><p>AIも開発のパートナーに。目的と品質は人が確かめ、安心して使い続けられるかたちへ仕上げます。</p></div></div>
+      </section>
+      <section className="section home-works" id="home-works" aria-labelledby="home-works-title"><p className="eyebrow">APPS</p><h2 id="home-works-title">つくったアプリを、<br className="mobile-break" />公開しています。</h2>
+        <div className="home-works-card">
+          <Link className="home-works-image" to="/works/masking-tool"><img src="/masking-tool-mask.webp" alt="個人データマスキングツールの紹介ページへ。文章の中の氏名や住所が、色の付いた記号に置き換わった画面。" width="1600" height="1440" loading="lazy" decoding="async" /></Link>
+          <div className="home-works-text">
+            <span className="works-status works-status-released">公開中・無料</span>
+            <h3>個人データ<wbr />マスキングツール</h3>
+            <p>AIに文章を送りたいけれど、お客様の名前や連絡先が入っている。そんなときに、送る前に記号へ置き換えるツールです。入力した文章は、ブラウザの外に送りません。</p>
+            <div className="home-works-actions"><a className="button" href={MASKING_TOOL_URL} target="_blank" rel="noopener noreferrer">アプリを使ってみる <span aria-hidden="true">↗</span></a><Link className="sub-link" to="/works/masking-tool">使い方を見る <span aria-hidden="true">→</span></Link></div>
+            <small>※見落としの可能性があるため、送信前に内容をご確認ください。</small>
+          </div>
+        </div>
+        <p className="home-works-more"><Link className="sub-link" to="/works">開発したアプリの一覧を見る <span aria-hidden="true">→</span></Link></p>
       </section>
       <section className="section work" id="work"><p className="eyebrow">WORK</p><h2>ご相談いただけること</h2>
         <div className="activity-list">{activities.map(([number, title, body], index) => <Link className={"activity activity-link service-theme-" + (index % 4)} key={number} to={'/projects#' + ['app-development', 'maintenance', 'quality', 'automation', 'ai-rag'][index]}><span className="activity-icon"><ServiceIcon index={index} /></span><div><h3>{title}</h3><p>{body}</p></div></Link>)}</div>
